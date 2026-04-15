@@ -9,6 +9,8 @@ This repository contains the following packages:
   platform interface code
 - [`location_max_web`][location_max_web]: the Web implementation of the plugin
 
+# 技术支持邮箱(1539841933@qq.com)。
+
 ## Getting Started
 
 Head over to the [documentation pages].

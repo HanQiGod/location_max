@@ -15,6 +15,8 @@ handles getting a location on Android and iOS. It also provides callbacks when t
 
 A web demo can be built from the example app (more features available on Android/iOS).
 
+# 技术支持邮箱(1539841933@qq.com)。
+
 ## Getting Started
 
 Add this to your package's `pubspec.yaml` file:

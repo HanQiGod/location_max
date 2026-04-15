@@ -2,6 +2,8 @@
 
 The web implementation of [`location_max`][1].
 
+# 技术支持邮箱(1539841933@qq.com)。
+
 ## Usage
 
 ### Import the package

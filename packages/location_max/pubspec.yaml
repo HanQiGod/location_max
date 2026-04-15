@@ -1,6 +1,6 @@
 name: location_max
-description: Cross-platform plugin for easy access to device's location in real-time.
-version: 8.0.1
+description: Flutter 升级 3.35.7 之后，对 location 插件的升级（After Flutter upgrade 3.35.7, the upgrade of location plugins.）。
+version: 9.0.0
 
 environment:
   sdk: ">=3.6.0 <4.0.0"
@@ -22,8 +22,8 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
-  location_max_platform_interface: ^6.0.0
-  location_max_web: ^6.0.0
+  location_max_platform_interface: ^7.0.0
+  location_max_web: ^7.0.0
 dev_dependencies:
   async: ^2.11.0
   build_runner: ^2.4.14

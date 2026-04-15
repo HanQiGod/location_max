@@ -6,6 +6,8 @@ This interface allows platform-specific implementations of the `location_max`
 plugin, as well as the plugin itself, to ensure they are supporting the same
 interface.
 
+# 技术支持邮箱(1539841933@qq.com)。
+
 # Usage
 
 To implement a new platform-specific implementation of `location_max`, extend
