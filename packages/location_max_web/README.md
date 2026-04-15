@@ -8,15 +8,15 @@ The web implementation of [`location_max`][1].
 
 ### Import the package
 
-This package is the endorsed implementation of `location_max` for the web platform since version `3.0.0`, so it gets automatically added to your dependencies by depending on `location_max: ^7.0.0`.
+This package is the endorsed implementation of `location_max` for the web platform since version `3.0.0`, so it gets automatically added to your dependencies by depending on `location_max: ^9.0.0`.
 
-No modifications to your `pubspec.yaml` should be required in a recent enough version of Flutter (`>=1.12.13+hotfix.4`):
+No modifications to your `pubspec.yaml` should be required in a recent enough version of Flutter (`>=3.27.0`):
 
 ```yaml
 ...
 dependencies:
   ...
-  location_max: ^7.0.0
+  location_max: ^9.0.0
   ...
 ```
 

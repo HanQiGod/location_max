@@ -29,6 +29,7 @@ import com.google.android.gms.location.LocationResult;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.location.LocationSettingsRequest;
 import com.google.android.gms.location.LocationSettingsStatusCodes;
+import com.google.android.gms.location.Priority;
 import com.google.android.gms.location.SettingsClient;
 
 import io.flutter.plugin.common.EventChannel.EventSink;
@@ -64,7 +65,7 @@ public class FlutterLocation
     // Parameters of the request
     private long updateIntervalMilliseconds = 5000;
     private long fastestUpdateIntervalMilliseconds = updateIntervalMilliseconds / 2;
-    private Integer locationAccuracy = LocationRequest.PRIORITY_HIGH_ACCURACY;
+    private int locationAccuracy = Priority.PRIORITY_HIGH_ACCURACY;
     private float distanceFilter = 0f;
 
     public EventSink events;
@@ -82,12 +83,12 @@ public class FlutterLocation
 
     public SparseArray<Integer> mapFlutterAccuracy = new SparseArray<Integer>() {
         {
-            put(0, LocationRequest.PRIORITY_NO_POWER);
-            put(1, LocationRequest.PRIORITY_LOW_POWER);
-            put(2, LocationRequest.PRIORITY_BALANCED_POWER_ACCURACY);
-            put(3, LocationRequest.PRIORITY_HIGH_ACCURACY);
-            put(4, LocationRequest.PRIORITY_HIGH_ACCURACY);
-            put(5, LocationRequest.PRIORITY_LOW_POWER);
+            put(0, Priority.PRIORITY_PASSIVE);
+            put(1, Priority.PRIORITY_LOW_POWER);
+            put(2, Priority.PRIORITY_BALANCED_POWER_ACCURACY);
+            put(3, Priority.PRIORITY_HIGH_ACCURACY);
+            put(4, Priority.PRIORITY_HIGH_ACCURACY);
+            put(5, Priority.PRIORITY_LOW_POWER);
         }
     };
 
@@ -190,7 +191,9 @@ public class FlutterLocation
 
     public void changeSettings(Integer newLocationAccuracy, Long updateIntervalMilliseconds,
                                Long fastestUpdateIntervalMilliseconds, Float distanceFilter) {
-        this.locationAccuracy = newLocationAccuracy;
+        this.locationAccuracy = newLocationAccuracy != null
+                ? newLocationAccuracy
+                : Priority.PRIORITY_HIGH_ACCURACY;
         this.updateIntervalMilliseconds = updateIntervalMilliseconds;
         this.fastestUpdateIntervalMilliseconds = fastestUpdateIntervalMilliseconds;
         this.distanceFilter = distanceFilter;
@@ -303,12 +306,11 @@ public class FlutterLocation
      * Sets up the location request. Android has two location request settings:
      */
     private void createLocationRequest() {
-        mLocationRequest = LocationRequest.create();
-
-        mLocationRequest.setInterval(this.updateIntervalMilliseconds);
-        mLocationRequest.setFastestInterval(this.fastestUpdateIntervalMilliseconds);
-        mLocationRequest.setPriority(this.locationAccuracy);
-        mLocationRequest.setSmallestDisplacement(this.distanceFilter);
+        mLocationRequest = new LocationRequest.Builder(this.updateIntervalMilliseconds)
+                .setMinUpdateIntervalMillis(this.fastestUpdateIntervalMilliseconds)
+                .setPriority(this.locationAccuracy)
+                .setMinUpdateDistanceMeters(this.distanceFilter)
+                .build();
     }
 
     /**

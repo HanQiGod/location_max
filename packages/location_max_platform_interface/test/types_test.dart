@@ -65,6 +65,41 @@ void main() {
       expect(otherLocationData == locationData, false);
       expect(otherLocationData.hashCode == locationData.hashCode, false);
     });
+
+    test('LocationData should accept integer values from platform channels',
+        () {
+      final locationData = LocationData.fromMap(<String, dynamic>{
+        'latitude': 42,
+        'longitude': 2,
+        'accuracy': 1,
+        'altitude': 10,
+        'speed': 3,
+        'speed_accuracy': 4,
+        'heading': 5,
+        'time': 6,
+        'isMock': 1,
+        'verticalAccuracy': 7,
+        'headingAccuracy': 8,
+        'elapsedRealtimeNanos': 9,
+        'elapsedRealtimeUncertaintyNanos': 10,
+        'satelliteNumber': 11,
+      });
+
+      expect(locationData.latitude, 42.0);
+      expect(locationData.longitude, 2.0);
+      expect(locationData.accuracy, 1.0);
+      expect(locationData.altitude, 10.0);
+      expect(locationData.speed, 3.0);
+      expect(locationData.speedAccuracy, 4.0);
+      expect(locationData.heading, 5.0);
+      expect(locationData.time, 6.0);
+      expect(locationData.isMock, true);
+      expect(locationData.verticalAccuracy, 7.0);
+      expect(locationData.headingAccuracy, 8.0);
+      expect(locationData.elapsedRealtimeNanos, 9.0);
+      expect(locationData.elapsedRealtimeUncertaintyNanos, 10.0);
+      expect(locationData.satelliteNumber, 11);
+    });
   });
 
   group('$AndroidNotificationData', () {

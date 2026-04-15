@@ -6,6 +6,8 @@ import android.util.Log;
 
 import androidx.annotation.Nullable;
 
+import com.google.android.gms.location.Priority;
+
 import java.util.Map;
 
 import io.flutter.plugin.common.BinaryMessenger;
@@ -98,10 +100,20 @@ final class MethodCallHandlerImpl implements MethodCallHandler {
 
     private void onChangeSettings(MethodCall call, Result result) {
         try {
-            final Integer locationAccuracy = location.mapFlutterAccuracy.get((Integer) call.argument("accuracy"));
-            final Long updateIntervalMilliseconds = new Long((int) call.argument("interval"));
-            final Long fastestUpdateIntervalMilliseconds = updateIntervalMilliseconds / 2;
-            final Float distanceFilter = new Float((double) call.argument("distanceFilter"));
+            final Integer requestedAccuracy = call.argument("accuracy");
+            final int locationAccuracy = location.mapFlutterAccuracy.get(
+                    requestedAccuracy != null ? requestedAccuracy : 3,
+                    Priority.PRIORITY_HIGH_ACCURACY
+            );
+            final Number interval = call.argument("interval");
+            final long updateIntervalMilliseconds = interval != null
+                    ? interval.longValue()
+                    : 1000L;
+            final long fastestUpdateIntervalMilliseconds = updateIntervalMilliseconds / 2;
+            final Number distanceFilterValue = call.argument("distanceFilter");
+            final float distanceFilter = distanceFilterValue != null
+                    ? distanceFilterValue.floatValue()
+                    : 0f;
 
             location.changeSettings(locationAccuracy, updateIntervalMilliseconds, fastestUpdateIntervalMilliseconds,
                     distanceFilter);

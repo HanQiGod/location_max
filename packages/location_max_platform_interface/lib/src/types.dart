@@ -23,22 +23,49 @@ class LocationData {
   /// Creates a new [LocationData] instance from a map.
   factory LocationData.fromMap(Map<String, dynamic> dataMap) {
     return LocationData._(
-      dataMap['latitude'] as double?,
-      dataMap['longitude'] as double?,
-      dataMap['accuracy'] as double?,
-      dataMap['altitude'] as double?,
-      dataMap['speed'] as double?,
-      dataMap['speed_accuracy'] as double?,
-      dataMap['heading'] as double?,
-      dataMap['time'] as double?,
-      dataMap['isMock'] == 1,
-      dataMap['verticalAccuracy'] as double?,
-      dataMap['headingAccuracy'] as double?,
-      dataMap['elapsedRealtimeNanos'] as double?,
-      dataMap['elapsedRealtimeUncertaintyNanos'] as double?,
-      dataMap['satelliteNumber'] as int?,
+      _readDouble(dataMap, 'latitude'),
+      _readDouble(dataMap, 'longitude'),
+      _readDouble(dataMap, 'accuracy'),
+      _readDouble(dataMap, 'altitude'),
+      _readDouble(dataMap, 'speed'),
+      _readDouble(dataMap, 'speed_accuracy'),
+      _readDouble(dataMap, 'heading'),
+      _readDouble(dataMap, 'time'),
+      _readBool(dataMap, 'isMock') ?? false,
+      _readDouble(dataMap, 'verticalAccuracy'),
+      _readDouble(dataMap, 'headingAccuracy'),
+      _readDouble(dataMap, 'elapsedRealtimeNanos'),
+      _readDouble(dataMap, 'elapsedRealtimeUncertaintyNanos'),
+      _readInt(dataMap, 'satelliteNumber'),
       dataMap['provider'] as String?,
     );
+  }
+
+  static double? _readDouble(Map<String, dynamic> dataMap, String key) {
+    final value = dataMap[key];
+    if (value == null) {
+      return null;
+    }
+    return (value as num).toDouble();
+  }
+
+  static int? _readInt(Map<String, dynamic> dataMap, String key) {
+    final value = dataMap[key];
+    if (value == null) {
+      return null;
+    }
+    return (value as num).toInt();
+  }
+
+  static bool? _readBool(Map<String, dynamic> dataMap, String key) {
+    final value = dataMap[key];
+    if (value == null) {
+      return null;
+    }
+    if (value is bool) {
+      return value;
+    }
+    return (value as num).toInt() != 0;
   }
 
   /// Latitude in degrees
