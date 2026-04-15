@@ -1,0 +1,33 @@
+name: location_max
+description: Cross-platform plugin for easy access to device's location in real-time.
+version: 8.0.1
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.lyokone.location_max
+        pluginClass: LocationMaxPlugin
+      ios:
+        pluginClass: LocationMaxPlugin
+      macos:
+        pluginClass: LocationMaxPlugin
+      web:
+        default_package: location_max_web
+
+dependencies:
+  flutter:
+    sdk: flutter
+  location_max_platform_interface: ^6.0.0
+  location_max_web: ^6.0.0
+dev_dependencies:
+  async: ^2.11.0
+  build_runner: ^2.4.14
+  flutter_test:
+    sdk: flutter
+  leancode_lint: ^15.0.0
+  mockito: ^5.4.5

@@ -1,0 +1,29 @@
+---
+title: Testing
+description: Test your app with Location
+---
+
+# Testing
+
+If you want to set a custom Location for testing you can use the `Location.instance` property.
+Here is an example with Mocktail
+
+```dart
+import 'package:flutter_test/flutter_test.dart';
+import 'package:location_max/location_max.dart';
+import 'package:mocktail/mocktail.dart';
+
+class MockLocation extends Mock implements Location {}
+
+void main() {
+  testWidgets('get location ...', (tester) async {
+    final mock = MockLocation();
+
+    when(mock.getLocation).thenAnswer(
+      (invocation) async => LocationData.fromMap({'latitude': 42, 'longitude': 2}),
+    );
+
+    Location.instance = mock;
+  });
+}
+```
