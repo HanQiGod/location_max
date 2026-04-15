@@ -1,6 +1,6 @@
 name: location_max
 description: Flutter 升级 3.35.7 之后，对 location 插件的升级（After Flutter upgrade 3.35.7, the upgrade of location plugins.）。
-version: 9.0.0
+version: 9.0.1
 
 environment:
   sdk: ">=3.6.0 <4.0.0"
